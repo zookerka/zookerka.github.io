@@ -149,6 +149,11 @@ export function Projects() {
                 <button type="button" className="link" onClick={() => setOpen(p)} aria-haspopup="dialog">
                   Read the full breakdown <span aria-hidden="true">→</span>
                 </button>
+                {p.site && (
+                  <a className="link" href={p.site} target="_blank" rel="noreferrer">
+                    Visit website <span aria-hidden="true">↗</span>
+                  </a>
+                )}
               </div>
             </div>
           </article>

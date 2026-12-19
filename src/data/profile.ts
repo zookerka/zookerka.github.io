@@ -11,6 +11,8 @@ export type Project = {
   tags: string[];
   image: string;
   imageAlt: string;
+  // Public website, if there is one
+  site?: string;
   // Long-form write-up shown in the project's pop-up
   details: ProjectDetails;
 };
@@ -80,6 +82,7 @@ export const profile = {
       tags: ["Python", "Computer Vision", "MediaPipe", "OpenCV", "PySide6", "On-device ML"],
       image: "projects/verto.png",
       imageAlt: "Verto interface: posture quality, calibration and head-and-shoulders tracking",
+      site: "https://verto-website-production.up.railway.app/",
       details: {
         summary:
           "Verto is a desktop app that helps you notice when you slouch. It reads your posture from the webcam, compares it with your own calibrated upright baseline and reminds you only when poor posture lasts. All processing happens on your machine. I built it in Python with PySide6.",
