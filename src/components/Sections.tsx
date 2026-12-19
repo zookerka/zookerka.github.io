@@ -1,5 +1,7 @@
-import { profile } from "../data/profile";
+import { useState } from "react";
+import { profile, type Project } from "../data/profile";
 import { trackPointer } from "../hooks/useReveal";
+import { ProjectDialog } from "./ProjectDialog";
 import { ResearchVisual } from "./ResearchVisual";
 
 function SectionHead({ index, label, title }: { index: string; label: string; title: string }) {
@@ -99,6 +101,7 @@ export function Stack() {
 }
 
 export function Projects() {
+  const [open, setOpen] = useState<Project | null>(null);
   return (
     <section className="section" id="projects">
       <SectionHead index="03" label="projects" title="Selected projects" />
@@ -142,19 +145,16 @@ export function Projects() {
                   </li>
                 ))}
               </ul>
-              {p.links.length > 0 && (
-                <div className="project-links">
-                  {p.links.map((l) => (
-                    <a key={l.href} className="link" href={l.href} target="_blank" rel="noreferrer">
-                      {l.label} <span aria-hidden="true">↗</span>
-                    </a>
-                  ))}
-                </div>
-              )}
+              <div className="project-links">
+                <button type="button" className="link" onClick={() => setOpen(p)} aria-haspopup="dialog">
+                  Read the full breakdown <span aria-hidden="true">→</span>
+                </button>
+              </div>
             </div>
           </article>
         ))}
       </div>
+      <ProjectDialog project={open} onClose={() => setOpen(null)} />
     </section>
   );
 }
