@@ -54,10 +54,10 @@ export function Hero() {
               {"  "}<P>"role"</P>: <S>"{profile.role}"</S>,
             </Line>
             <Line n={4}>
-              {"  "}<P>"experienceYears"</P>: <N>{profile.years}</N>,
+              {"  "}<P>"experienceYears"</P>: <S>"{profile.years}"</S>,
             </Line>
             <Line n={5}>
-              {"  "}<P>"speaks"</P>: [<S>"Python"</S>, <S>"C"</S>, <S>"C++"</S>, <S>"TypeScript"</S>],
+              {"  "}<P>"speaks"</P>: [<S>"Python"</S>, <S>"C"</S>, <S>"TypeScript"</S>],
             </Line>
             <Line n={6}>
               {"  "}<P>"cares"</P>: [<S>"architecture"</S>, <S>"p99"</S>, <S>"DX"</S>],
@@ -91,4 +91,3 @@ function Line({ n, children }: { n: number; children: React.ReactNode }) {
 const K = ({ children }: { children: React.ReactNode }) => <span className="tk-k">{children}</span>;
 const P = ({ children }: { children: React.ReactNode }) => <span className="tk-p">{children}</span>;
 const S = ({ children }: { children: React.ReactNode }) => <span className="tk-s">{children}</span>;
-const N = ({ children }: { children: React.ReactNode }) => <span className="tk-n">{children}</span>;

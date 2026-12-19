@@ -23,16 +23,16 @@ export type ProjectDetails = {
 export const profile = {
   name: "Dmitrii",
   role: "Software Engineer",
-  years: 6,
+  years: "4+",
   // second part renders dimmed
   headline: ["I build systems that stay fast", "and stay out of the way."],
   tagline:
-    "Six years of backends, frontends and everything in between. Lately, teaching models to make sense of the world from above.",
+    "Over four years of backends, automation and everything in between. Lately, teaching models to make sense of the world from above.",
   focus: "computer vision · remote sensing",
 
   about: [
-    "Generalist by design: Python, C, C++ and TypeScript, from the database schema to the last pixel of the UI.",
-    "I'm most at home where architecture meets performance. The right index, a queue on SKIP LOCKED or a hot loop rewritten in C++ usually beats adopting yet another framework.",
+    "Generalist by design: Python, C and TypeScript, from the database schema to the deployment pipeline.",
+    "I'm most at home where architecture meets performance. The right index, a queue on SKIP LOCKED or a hot loop rewritten in C usually beats adopting yet another framework.",
     "These days most of my time goes into ML, specifically how models see the planet from orbit and from a few hundred metres up.",
   ],
 
@@ -40,10 +40,6 @@ export const profile = {
     {
       title: "Backend",
       text: "Services and APIs in Python and TypeScript. FastAPI, asyncio, Node, queues, caches, outboxes: the boring reliability that doesn't page you at 3 a.m.",
-    },
-    {
-      title: "Frontend",
-      text: "React and TypeScript. Interfaces that don't lag, don't need a manual, and look like someone actually thought about them.",
     },
     {
       title: "Trading bots",
@@ -62,10 +58,9 @@ export const profile = {
   },
 
   stack: [
-    { label: "languages", items: ["Python", "C", "C++", "TypeScript", "SQL", "Bash"] },
+    { label: "languages", items: ["Python", "C", "TypeScript", "SQL", "Bash"] },
     { label: "backend", items: ["FastAPI", "asyncio", "Node.js", "PostgreSQL", "Redis", "SQLAlchemy", "WebSockets"] },
-    { label: "frontend", items: ["React", "Vite", "Tailwind", "TanStack Query"] },
-    { label: "infra", items: ["Docker", "Linux", "GitHub Actions", "Caddy", "Prometheus", "Grafana"] },
+    { label: "infra", items: ["Docker", "Linux", "GitHub Actions"] },
   ],
   learning: ["PyTorch", "Computer Vision", "Transformers", "Remote Sensing", "ONNX Runtime"],
 
@@ -82,19 +77,18 @@ export const profile = {
         "Two-layer SSRF defence, including DNS rebinding",
         "450+ tests against real Postgres and Redis, 93% coverage",
       ],
-      tags: ["Python 3.13", "FastAPI", "PostgreSQL", "Redis", "React 19", "aiogram", "Claude API", "Docker"],
+      tags: ["Python 3.13", "FastAPI", "PostgreSQL", "Redis", "aiogram", "Claude API", "Docker"],
       image: "projects/driftwatch.png",
       imageAlt: "Driftwatch dashboard: active watches and recent alerts",
       details: {
         summary:
-          "Driftwatch is a self-hosted platform for watching websites and APIs. It fetches pages on a schedule, extracts the fields that matter, keeps a versioned history of them and sends an alert when a rule matches. I built all of it: the API, the workers and scraping, the AI extraction, the Telegram bot, the dashboard and the deployment.",
+          "Driftwatch is a self-hosted platform for watching websites and APIs. It fetches pages on a schedule, extracts the fields that matter, keeps a versioned history of them and sends an alert when a rule matches. I built all of it: the API, the workers and scraping, the AI extraction, the Telegram bot and the deployment.",
         sections: [
           {
             title: "Architecture",
             items: [
               "A FastAPI API, a scheduler and workers (one of them drives headless Chromium for JavaScript-heavy pages), plus an optional Telegram bot, all around one PostgreSQL database.",
               "The job queue lives in that same database. Redis holds caches, rate-limit buckets and live events streamed to the dashboard over SSE.",
-              "The React 19 dashboard uses TypeScript types generated from the API's OpenAPI schema, so frontend and backend cannot drift apart silently.",
             ],
           },
           {
@@ -122,7 +116,7 @@ export const profile = {
               "450+ backend and bot tests at 93% coverage, run against real PostgreSQL and Redis in throwaway containers. mypy --strict and ruff in CI.",
               "A concurrency suite where 8 workers with 4 slots each race over 500 jobs, and every job runs exactly once.",
               "An end-to-end test in CI: sign up, watch the demo shop, force a price change, and check that a correctly signed webhook arrives.",
-              "Docker Compose for dev and prod, Caddy with automatic HTTPS, tag-to-deploy from GitHub Actions, backups, and Prometheus metrics with a Grafana dashboard.",
+              "Docker Compose for dev and prod, tag-to-deploy from GitHub Actions, and backups.",
             ],
           },
         ],
@@ -138,14 +132,14 @@ export const profile = {
         "Computer vision runs fully on-device; raw frames are never uploaded or stored",
         "Delayed reminders react to sustained changes, not every fidget",
         "Sensitivity adapts to camera angle and desk height",
-        "Site: Next.js App Router, Tailwind, Framer Motion, Cloudflare Workers",
+        "Atomic, versioned settings with migrations and recovery from corrupted files",
       ],
-      tags: ["Computer Vision", "On-device ML", "TypeScript", "React 19", "Next.js", "Zod"],
+      tags: ["Python", "Computer Vision", "MediaPipe", "OpenCV", "PySide6", "On-device ML"],
       image: "projects/verto.png",
       imageAlt: "Verto interface: posture quality, calibration and head-and-shoulders tracking",
       details: {
         summary:
-          "Verto is a desktop app that helps you notice when you slouch. It reads your posture from the webcam, compares it with your own calibrated upright baseline and reminds you only when poor posture lasts. All processing happens on your machine. I built the Python desktop app and its marketing site.",
+          "Verto is a desktop app that helps you notice when you slouch. It reads your posture from the webcam, compares it with your own calibrated upright baseline and reminds you only when poor posture lasts. All processing happens on your machine. I built it in Python with PySide6.",
         sections: [
           {
             title: "How it works",
@@ -172,14 +166,6 @@ export const profile = {
               "A versioned settings schema with migrations from older formats. A corrupted file is kept aside as .broken and defaults are restored.",
               "Config, cache and logs go to the correct per-OS directories. The reset tools have a dry-run mode and refuse to run while the app is open.",
               "Tests use temporary directories and never touch the real camera, notifications or user settings.",
-            ],
-          },
-          {
-            title: "Website",
-            items: [
-              "Next.js App Router, Tailwind and Framer Motion, deployed on Cloudflare Workers.",
-              "Waitlist and support forms share Zod schemas between client and server, with a honeypot and rate limiting against spam.",
-              "Typecheck, lint, Vitest unit tests and Playwright end-to-end tests.",
             ],
           },
         ],
