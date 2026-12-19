@@ -98,11 +98,27 @@ export const profile = {
       imageAlt: "Verto interface: posture quality, calibration and head-and-shoulders tracking",
       links: [{ label: "GitHub", href: "https://github.com/zookerka/Verto" }],
     },
+    {
+      name: "Futures Copy Bot",
+      kicker: "Crypto trade bot for USDT-M futures",
+      year: "2026",
+      description:
+        "Mirrors positions from signal portfolios onto Bitget USDT-M futures in near real time: same ticker, side and leverage, sized as a share of your own balance, with take-profit and stop-loss on every order. Every open and close lands in Telegram with its PnL.",
+      highlights: [
+        "Bitget REST client written from scratch, with HMAC-signed requests",
+        "Position size derived from balance %, so it scales with any account",
+        "PostgreSQL ledger of every trade, entry, exit and PnL",
+        "Telegram bot for portfolios, open and closed trades, locked to allow-listed users",
+      ],
+      tags: ["Python", "Bitget API", "USDT-M futures", "PostgreSQL", "aiogram", "Telegram"],
+      image: "projects/futures-copy-bot.png",
+      imageAlt: "Futures Copy Bot: USDT-M futures dashboard with PnL, win rate and Telegram trade alerts (demo data)",
+      links: [{ label: "GitHub", href: "https://github.com/zookerka/trade-bot" }],
+    },
   ] satisfies Project[],
 
   // Contacts. Example: { label: "Telegram", href: "https://t.me/username", handle: "@username" }
   links: [
     { label: "Email", href: "mailto:dmitriidevv@proton.me", handle: "dmitriidevv@proton.me" },
-    { label: "Fiverr", href: "https://www.fiverr.com/dfurmaniuk/", handle: "fiverr.com/dfurmaniuk" },
   ] as Link[],
 };

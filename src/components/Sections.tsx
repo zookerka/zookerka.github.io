@@ -117,7 +117,7 @@ export function Projects() {
                     <i />
                     <i />
                   </span>
-                  <span className="shot-url">{p.name.toLowerCase()}.app</span>
+                  <span className="shot-url">{p.name.toLowerCase().replace(/\s+/g, "-")}.app</span>
                 </div>
                 <img src={p.image} alt={p.imageAlt} loading="lazy" />
               </div>
