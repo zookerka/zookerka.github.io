@@ -66,63 +66,6 @@ export const profile = {
 
   projects: [
     {
-      name: "Driftwatch",
-      kicker: "Self-hosted website and API monitoring",
-      year: "2026",
-      description:
-        "Watches pages and APIs, pulls out the data you care about with CSS/XPath, JSONPath or a plain-English description for an LLM, and alerts you on Telegram, a signed webhook or a live dashboard when a rule fires, like “price dropped below 100”.",
-      highlights: [
-        "Job queue lives in PostgreSQL: SKIP LOCKED and leases, no Celery",
-        "Transactional outbox, so no lost or phantom alerts",
-        "Two-layer SSRF defence, including DNS rebinding",
-        "450+ tests against real Postgres and Redis, 93% coverage",
-      ],
-      tags: ["Python 3.13", "FastAPI", "PostgreSQL", "Redis", "aiogram", "Claude API", "Docker"],
-      image: "projects/driftwatch.png",
-      imageAlt: "Driftwatch dashboard: active watches and recent alerts",
-      details: {
-        summary:
-          "Driftwatch is a self-hosted platform for watching websites and APIs. It fetches pages on a schedule, extracts the fields that matter, keeps a versioned history of them and sends an alert when a rule matches. I built all of it: the API, the workers and scraping, the AI extraction, the Telegram bot and the deployment.",
-        sections: [
-          {
-            title: "Architecture",
-            items: [
-              "A FastAPI API, a scheduler and workers (one of them drives headless Chromium for JavaScript-heavy pages), plus an optional Telegram bot, all around one PostgreSQL database.",
-              "The job queue lives in that same database. Redis holds caches, rate-limit buckets and live events streamed to the dashboard over SSE.",
-            ],
-          },
-          {
-            title: "Key engineering decisions",
-            items: [
-              "Job queue on PostgreSQL with SKIP LOCKED, leases and dedupe instead of Celery: one less moving part, and jobs commit in the same transaction as the data.",
-              "Alerts go through a transactional outbox, so a worker crashing mid-check never loses an alert or sends one for a change that was rolled back.",
-              "Two-layer SSRF defence: URL validation plus connect-time IP checks, which also stops DNS rebinding.",
-              "Threshold rules are edge-triggered: one alert per crossing, not one per check.",
-              "LLM cost control: results cached by content, input measured before sending, per-user token budgets, and no silent truncation.",
-              "The Telegram bot is just another API client, with no back door into the database.",
-            ],
-          },
-          {
-            title: "Security and reliability",
-            items: [
-              "JWT access tokens with rotating httpOnly refresh cookies and reuse detection, API keys, Argon2 hashes, rate limits, CSP and HSTS.",
-              "Webhooks signed with HMAC-SHA256, with a replay window and idempotency keys that stay stable across retries.",
-              "Retries with exponential backoff, dead jobs with a retry button, and auto-pause with a “watch failing” alert after repeated failures.",
-            ],
-          },
-          {
-            title: "Testing and delivery",
-            items: [
-              "450+ backend and bot tests at 93% coverage, run against real PostgreSQL and Redis in throwaway containers. mypy --strict and ruff in CI.",
-              "A concurrency suite where 8 workers with 4 slots each race over 500 jobs, and every job runs exactly once.",
-              "An end-to-end test in CI: sign up, watch the demo shop, force a price change, and check that a correctly signed webhook arrives.",
-              "Docker Compose for dev and prod, tag-to-deploy from GitHub Actions, and backups.",
-            ],
-          },
-        ],
-      },
-    },
-    {
       name: "Verto",
       kicker: "Privacy-first posture monitor",
       year: "2026",
